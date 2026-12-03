@@ -1,0 +1,47 @@
+{
+  "name": "opencode-go-usage-sidebar",
+  "version": "0.1.1",
+  "description": "OpenCode Go usage (5h / weekly / monthly) as a compact card in the OpenCode Desktop left sidebar.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./rpc": "./src/rpc.ts",
+    "./gui-experimental": "./gui-experimental.cjs"
+  },
+  "files": [
+    "src",
+    "gui-experimental.cjs",
+    "README.md",
+    "LICENSE",
+    "assets"
+  ],
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "opencode-go",
+    "usage",
+    "quota",
+    "desktop",
+    "sidebar"
+  ],
+  "engines": {
+    "opencode": ">=2.4.3 <3"
+  },
+  "peerDependencies": {
+    "@opencode/plugin": ">=2.4.3"
+  },
+  "peerDependenciesMeta": {
+    "@opencode/plugin": {
+      "optional": true
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zachjin0428/opencode-go-usage-sidebar.git"
+  },
+  "homepage": "https://github.com/zachjin0428/opencode-go-usage-sidebar#readme",
+  "bugs": {
+    "url": "https://github.com/zachjin0428/opencode-go-usage-sidebar/issues"
+  },
+  "license": "MIT"
+}
