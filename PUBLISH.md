@@ -20,16 +20,16 @@ publish/
 
 > **如果你的 npm 账号开了 2FA（大多数账号都是）**，直接用 `publish.cmd` 会返回 403。请用下面的 granular token 方式：
 >
-> 1. 打开 <https://www.npmjs.com/settings/zeyi_jin_1/tokens>
+> 1. 打开 <https://www.npmjs.com/settings/~/tokens>
 > 2. **Generate New Token** → **Granular Access Token**
 > 3. 勾选 **Bypass two-factor authentication (2FA)**
 > 4. Permissions 选 **Read and write (publish and stage)**
 > 5. Packages 选 **All packages**
-> 6. 生成后把 `npm_...` token 保存到 `C:\Users\Administrator\.npm-publish-token`
+> 6. 生成后把 `npm_...` token 保存到 `$env:USERPROFILE\.npm-publish-token`
 > 7. 运行：
 >
 > ```powershell
-> cd "C:\Users\Administrator\.config\opencode\plugins\go-usage\publish"
+> cd "$env:USERPROFILE\.config\opencode\plugins\go-usage\publish"
 > .\publish-token.cmd
 > ```
 >
@@ -104,7 +104,7 @@ scoped 包发布时要加 `--access public`，否则默认是私有包。改完�
 ## 3. 本地检查打包内容
 
 ```powershell
-cd "C:\Users\Administrator\.config\opencode\plugins\go-usage\publish"
+cd "$env:USERPROFILE\.config\opencode\plugins\go-usage\publish"
 npm pack --dry-run
 ```
 
