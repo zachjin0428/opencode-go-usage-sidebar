@@ -198,4 +198,27 @@ module.exports = plugin.defineWindow((ctx) => {
     render: (view) =>
       view.Memo("go-usage-card", `${changed.Version()}:${view.dark ? "dark" : "light"}`, () => render()),
   });
+
+  ctx.AddCommand({
+    id: "refresh",
+    title: "Go Usage: Refresh",
+    description: "Refresh the OpenCode Go usage card",
+    keywords: "opencode go usage quota refresh",
+    group: "Go Usage",
+    slash: { name: "go-usage-refresh" },
+    run: () => {
+      task.spawn(() => refresh(true));
+    },
+  });
+
+  ctx.AddCommand({
+    id: "open-console",
+    title: "Go Usage: Open Console",
+    description: "Open the OpenCode Console Go page",
+    keywords: "opencode go usage console",
+    group: "Go Usage",
+    run: () => {
+      System.OpenExternal("https://opencode.ai/console/go");
+    },
+  });
 });

@@ -251,7 +251,7 @@ Jev 不确定，转人工。等审核即可；README 里已经写明是 OpenCode
 确认发布包里 `exports` 仍然包含 `"./gui-experimental": "./gui-experimental.cjs"`，并且该文件在 npm 包里。OpenDock 依靠这个入口判断 Desktop 插件。
 
 **Q：以后更新版本？**  
-改 `package.json` 的 `version`（例如 `0.1.1`），确认 `.npm-publish-token` 还在，然后运行：
+改 `package.json` 的 `version`（例如 `1.0.1`），确认 `.npm-publish-token` 还在，然后运行：
 
 ```powershell
 .\publish-token.cmd -Yes -Submit

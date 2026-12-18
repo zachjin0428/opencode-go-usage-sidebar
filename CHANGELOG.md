@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.0
+
+- Stable release of the Psychoscript Desktop plugin for OpenCode Desktop 2.6.3+.
+- Add command palette commands: **Go Usage: Refresh** and **Go Usage: Open Console**.
+- Add the `/go-usage-refresh` slash command.
+- No breaking changes from 0.2.0; OpenCode Desktop 2.4–2.5 stays on 0.1.1.
+
 ## 0.2.0
 
 - Migrate the Desktop GUI to Psychoscript (`gui/plugin.toml` + `gui/init.js`) for OpenCode Desktop 2.6.3+.
