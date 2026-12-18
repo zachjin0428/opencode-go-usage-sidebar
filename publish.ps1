@@ -18,7 +18,7 @@ if (-not $npm) {
 Write-Host "Using npm: $($npm.Source)"
 & $npm.Source --version
 
-$user = (& $npm.Source whoami 2>&1 | Out-String).Trim()
+$user = (& $npm.Source whoami --registry https://registry.npmjs.org 2>&1 | Out-String).Trim()
 if ($LASTEXITCODE -ne 0 -or -not $user) {
   Write-Host ""
   Write-Host "You are not logged in to npm." -ForegroundColor Yellow
@@ -47,7 +47,7 @@ if (-not $Yes) {
   }
 }
 
-& $npm.Source publish
+& $npm.Source publish --registry https://registry.npmjs.org
 if ($LASTEXITCODE -ne 0) {
   Write-Host "npm publish failed. Fix the error above and retry." -ForegroundColor Red
   exit $LASTEXITCODE

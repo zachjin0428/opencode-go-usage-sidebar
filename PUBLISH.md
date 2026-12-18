@@ -20,6 +20,8 @@ publish/
 
 > **如果你的 npm 账号开了 2FA（大多数账号都是）**，直接用 `publish.cmd` 会返回 403。请用下面的 granular token 方式：
 >
+> **注意**：如果你的 npm 配置了国内镜像（例如 `registry.npmmirror.com`），创建 token 和发布都必须显式用 `https://registry.npmjs.org/`。下面的脚本已经自动加上 `--registry`，无需手动改配置。
+>
 > 1. 打开 <https://www.npmjs.com/settings/~/tokens>
 > 2. **Generate New Token** → **Granular Access Token**
 > 3. 勾选 **Bypass two-factor authentication (2FA)**
