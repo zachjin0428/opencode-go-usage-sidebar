@@ -3,9 +3,6 @@ const ui = require("@opencode/ui");
 
 const POLL_SECONDS = 60;
 const RETRY_SECONDS = 5;
-const GITHUB_URL = "https://github.com/zachjin0428/opencode-go-usage-sidebar";
-const INFO_STYLE = Object.freeze({ size: 10, lineHeight: 13, color: "text-weaker", wrap: true });
-const VERSION_STYLE = Object.freeze({ size: 10, lineHeight: 13, color: "text-weak", wrap: true });
 
 function formatReset(value) {
   if (!value) return "未知";
@@ -133,13 +130,12 @@ module.exports = plugin.defineWindow((ctx) => {
 
     const children = [
       ui.row({ w: "full", align: "center", gap: 2 }, [
-        ui.text("Go 用量 / Usage", {
+        ui.text("Go 用量", {
           size: 12,
           weight: "semibold",
           color: "text-strong",
           grow: 1,
           noWrap: true,
-          truncate: true,
           help: titleHelp,
           helpSide: "top",
         }),
@@ -175,44 +171,6 @@ module.exports = plugin.defineWindow((ctx) => {
     if (state.error && data) {
       children.push(ui.text("刷新失败", { size: 10, color: "status-danger", noWrap: true }));
     }
-
-    children.push(ui.divider({ color: "border-weak" }));
-    children.push(
-      ui.text(
-        "用法 / Usage: 5h·7d·30d · 悬停看重置 / hover for reset · ↻ 刷新 / refresh",
-        INFO_STYLE,
-      ),
-    );
-    children.push(
-      ui.text(
-        "v1.0.0+ 适用 2026-12-18 更新后的 OpenCode 2.6.3+ / for 2.6.3+ after the Dec 18, 2026 update",
-        VERSION_STYLE,
-      ),
-    );
-    children.push(
-      ui.text("旧版 2.4–2.5 用 v0.1.1 / Older 2.4–2.5: use v0.1.1", INFO_STYLE),
-    );
-    children.push(
-      ui.rich(
-        [
-          { text: "GitHub: ", color: "text-weaker" },
-          {
-            text: "github.com/zachjin0428/opencode-go-usage-sidebar",
-            href: GITHUB_URL,
-            color: "text-interactive",
-            underline: true,
-          },
-        ],
-        {
-          size: 10,
-          lineHeight: 13,
-          wrap: true,
-          onLink: (event) => {
-            if (event.href) System.OpenExternal(event.href);
-          },
-        },
-      ),
-    );
 
     return ui.frame(
       {

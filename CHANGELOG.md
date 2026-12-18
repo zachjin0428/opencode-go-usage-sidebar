@@ -2,9 +2,10 @@
 
 ## 1.0.1
 
-- Add a bilingual (中文 / English) usage and compatibility guide to the sidebar card.
-- State that v1.0.0+ supports OpenCode Desktop 2.6.3+ (the December 18, 2026 update) and that older OpenCode 2.4–2.5 should use v0.1.1.
-- Add a clickable GitHub repository link to the card.
+- Update the OpenDock / README introduction with a bilingual 中文 / English usage guide.
+- Document version compatibility: v1.0.0+ for OpenCode Desktop 2.6.3+ (the December 18, 2026 update); previous v0.1.x for OpenCode Desktop 2.4–2.5.
+- Add the GitHub link to the introduction.
+- Keep the compact sidebar card from 1.0.0 (no UI change).
 
 ## 1.0.0
 

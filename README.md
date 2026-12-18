@@ -6,6 +6,22 @@ A compact **OpenCode Go** usage card in the **OpenCode Desktop** left sidebar fo
 
 ![OpenCode Go usage card](assets/card.png)
 
+## 用法 / Usage
+
+- **中文**：左侧栏显示 **5h / 7d / 30d** 三个 Go 用量窗口。每 60 秒自动刷新；点 `↻` 立即刷新，悬停某一行查看重置时间，点 `↗` 打开 Go 页面。命令面板可用 **Go Usage: Refresh** / **Go Usage: Open Console**，斜杠命令 `/go-usage-refresh`。
+- **English**: shows the **5h / 7d / 30d** Go usage windows in the left sidebar. Auto-refreshes every 60 seconds; click `↻` to refresh now, hover a row for the reset time, click `↗` to open the Go console. Command palette: **Go Usage: Refresh** / **Go Usage: Open Console**; slash command `/go-usage-refresh`.
+
+## 版本兼容 / Version compatibility
+
+- **v1.0.0+（含 1.0.0 / 1.0.1）**：适用于 **2026-12-18 更新后的 OpenCode Desktop 2.6.3+**（Psychoscript GUI）。
+- **v1.0.0+ (including 1.0.0 / 1.0.1)**: for **OpenCode Desktop 2.6.3+ after the December 18, 2026 update** (Psychoscript GUI).
+- **先前版本（v0.1.x）**：适用于更早的 **OpenCode Desktop 2.4–2.5**（旧版 GUI 格式）；v0.2.0 是 2.6.3 的首个 Psychoscript 版本，稳定版请使用 v1.0.0+。
+- **Previous versions (v0.1.x)**: for earlier **OpenCode Desktop 2.4–2.5** (legacy GUI format); v0.2.0 was the first Psychoscript release for 2.6.3 — use v1.0.0+ for the stable release.
+
+## GitHub
+
+https://github.com/zachjin0428/opencode-go-usage-sidebar
+
 ## Features
 
 - **5h / 7d / 30d** usage percentages with colored mini bars
@@ -15,8 +31,6 @@ A compact **OpenCode Go** usage card in the **OpenCode Desktop** left sidebar fo
 - `↗` opens the OpenCode Console Go page
 - Command palette: **Go Usage: Refresh** and **Go Usage: Open Console**
 - `/go-usage-refresh` slash command for an immediate refresh
-- Bilingual 中文 / English usage and compatibility guide inside the card
-- Clickable GitHub repository link in the card
 - Uses the native `sidebar.footer` slot (Psychoscript `plugin.toml`)
 - No database, no background process, no extra configuration
 
@@ -97,9 +111,9 @@ The server and the GUI share the RPC id `opencode-go-usage-sidebar`. `gui/plugin
 - 点 `↗` 打开 OpenCode Console 的 Go 页面
 - 命令面板：**Go Usage: Refresh** 和 **Go Usage: Open Console**
 - `/go-usage-refresh` 斜杠命令立即刷新
-- 卡片内置中英文用法与版本说明，并提供可点击的 GitHub 仓库链接
 - 凭据只在服务端使用，不会传到页面
-- 需要 OpenCode Desktop 2.6.3 或更新版本；旧版 2.4–2.5 请用 0.1.x
+- **v1.0.0+（含 1.0.0 / 1.0.1）适用于 2026-12-18 更新后的 OpenCode Desktop 2.6.3+**
+- **先前版本 v0.1.x 适用于更早的 OpenCode Desktop 2.4–2.5**（v0.2.0 是 2.6.3 的首个 Psychoscript 版本）
 - 首次启用时 OpenCode 会请求 `server-write` 权限（用于调用本地 usage RPC），在弹窗或“设置 → 扩展 → 插件”里打开即可
 
 安装：
