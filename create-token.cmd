@@ -6,7 +6,7 @@ echo.
 echo Creating a granular npm token for opencode-go-usage-sidebar with Bypass 2FA...
 echo If npm asks for your password or a one-time password, enter them here.
 echo.
-call npm token create --name opencode-go-usage-sidebar-publish-3 --token-description "opencode-go-usage-sidebar 0.1.1" --packages opencode-go-usage-sidebar --packages-and-scopes-permission read-write --bypass-2fa
+call npm token create --name opencode-go-usage-sidebar-publish-4 --token-description "opencode-go-usage-sidebar 0.2.0" --packages opencode-go-usage-sidebar --packages-and-scopes-permission read-write --bypass-2fa
 echo.
 echo If a token starting with npm_ was printed above:
 echo   1) select it with the mouse and press Ctrl+C

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0
+
+- Migrate the Desktop GUI to Psychoscript (`gui/plugin.toml` + `gui/init.js`) for OpenCode Desktop 2.6.3+.
+- Render in the native `sidebar.footer` slot using `@opencode/ui` nodes.
+- Keep the server RPC (`usage`) and credential handling unchanged.
+- Requires the `server-write` capability on first enable.
+
 ## 0.1.1
 
 - Add GitHub repository metadata (`repository`, `homepage`, `bugs`).

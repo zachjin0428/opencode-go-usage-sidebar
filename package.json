@@ -1,16 +1,16 @@
 {
   "name": "opencode-go-usage-sidebar",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "OpenCode Go usage (5h / weekly / monthly) as a compact card in the OpenCode Desktop left sidebar.",
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
     "./rpc": "./src/rpc.ts",
-    "./gui-experimental": "./gui-experimental.cjs"
+    "./gui-experimental": "./gui/plugin.toml"
   },
   "files": [
     "src",
-    "gui-experimental.cjs",
+    "gui",
     "README.md",
     "LICENSE",
     "assets"
@@ -25,10 +25,10 @@
     "sidebar"
   ],
   "engines": {
-    "opencode": ">=2.4.3 <3"
+    "opencode": ">=2.6.3 <3"
   },
   "peerDependencies": {
-    "@opencode/plugin": ">=2.4.3"
+    "@opencode/plugin": ">=2.6.3"
   },
   "peerDependenciesMeta": {
     "@opencode/plugin": {

@@ -2,7 +2,7 @@
 
 [![GitHub](https://img.shields.io/badge/GitHub-source-181717?logo=github)](https://github.com/zachjin0428/opencode-go-usage-sidebar)
 
-A compact **OpenCode Go** usage card in the bottom-left of the **OpenCode Desktop** left sidebar, above **Automations**.
+A compact **OpenCode Go** usage card in the **OpenCode Desktop** left sidebar footer.
 
 ![OpenCode Go usage card](assets/card.png)
 
@@ -13,12 +13,12 @@ A compact **OpenCode Go** usage card in the bottom-left of the **OpenCode Deskto
 - Hover a row to see its **reset time**
 - Color thresholds: green under 70%, yellow at 70–89%, red at 90%+
 - `↗` opens the OpenCode Console Go page
-- Works with the default horizontal-tabs sidebar and with the `vertical-tabs-footer` layout
+- Uses the native `sidebar.footer` slot (Psychoscript `plugin.toml`)
 - No database, no background process, no extra configuration
 
 ## Install
 
-Requires **OpenCode Desktop 2.4.x** (the Desktop GUI plugin API is experimental).
+Requires **OpenCode Desktop 2.6.3 or newer**. The older 0.1.x line only works on the legacy Desktop GUI plugin API (2.4–2.5).
 
 ```bash
 opencode plugin add opencode-go-usage-sidebar
@@ -34,7 +34,7 @@ Or add the package to your global config:
 }
 ```
 
-Reload OpenCode, then open the left sidebar. The card appears above **Automations**.
+Reload OpenCode. On first run, the app asks to enable **Go Usage Sidebar** and lists the `server-write` capability (needed to call the local usage RPC). Enable it, then open the left sidebar; the card appears in its footer.
 
 > If you already loaded this plugin from a local folder, remove or rename that local copy before installing the npm package. Otherwise both copies register the same UI and RPC id.
 
@@ -75,23 +75,25 @@ opencode plugin remove opencode-go-usage-sidebar
 The published package contains:
 
 ```text
-src/index.ts          server entry: credential resolution, usage request, RPC
-src/rpc.ts            typed RPC contract
-gui-experimental.cjs  Desktop card: plain DOM, injected into the sidebar footer
+src/index.ts        server entry: credential resolution, usage request, RPC
+src/rpc.ts          typed RPC contract
+gui/plugin.toml     Psychoscript manifest (contract 1.21, server-write capability)
+gui/init.js         window half: sidebar.footer slot, native ui.* nodes
 ```
 
-The server and the GUI share the RPC id `opencode-go-usage-sidebar`. The GUI is a prebuilt CommonJS file because OpenCode Desktop loads `./gui-experimental` directly.
+The server and the GUI share the RPC id `opencode-go-usage-sidebar`. `gui/plugin.toml` is loaded by OpenCode Desktop 2.6.3+; `init.js` is plain CommonJS (Psychoscript) and needs no build step.
 
 ## 中文说明
 
-在 OpenCode Desktop 左侧栏左下角显示 OpenCode Go 的 `5h / 7d / 30d` 用量，位置在 **Automations** 上方。
+在 OpenCode Desktop 左侧栏底部的 footer 区域显示 OpenCode Go 的 `5h / 7d / 30d` 用量。
 
 - 每 60 秒自动刷新，点 `↻` 立即刷新
 - 悬停某一行可看重置时间
 - 低于 70% 绿色，70%–89% 黄色，90% 及以上红色
 - 点 `↗` 打开 OpenCode Console 的 Go 页面
 - 凭据只在服务端使用，不会传到页面
-- 支持默认横向标签布局和 `vertical-tabs-footer` 布局
+- 需要 OpenCode Desktop 2.6.3 或更新版本；旧版 2.4–2.5 请用 0.1.x
+- 首次启用时 OpenCode 会请求 `server-write` 权限（用于调用本地 usage RPC），在弹窗或“设置 → 扩展 → 插件”里打开即可
 
 安装：
 
