@@ -15,6 +15,8 @@ A compact **OpenCode Go** usage card in the **OpenCode Desktop** left sidebar fo
 - `↗` opens the OpenCode Console Go page
 - Command palette: **Go Usage: Refresh** and **Go Usage: Open Console**
 - `/go-usage-refresh` slash command for an immediate refresh
+- Bilingual 中文 / English usage and compatibility guide inside the card
+- Clickable GitHub repository link in the card
 - Uses the native `sidebar.footer` slot (Psychoscript `plugin.toml`)
 - No database, no background process, no extra configuration
 
@@ -95,6 +97,7 @@ The server and the GUI share the RPC id `opencode-go-usage-sidebar`. `gui/plugin
 - 点 `↗` 打开 OpenCode Console 的 Go 页面
 - 命令面板：**Go Usage: Refresh** 和 **Go Usage: Open Console**
 - `/go-usage-refresh` 斜杠命令立即刷新
+- 卡片内置中英文用法与版本说明，并提供可点击的 GitHub 仓库链接
 - 凭据只在服务端使用，不会传到页面
 - 需要 OpenCode Desktop 2.6.3 或更新版本；旧版 2.4–2.5 请用 0.1.x
 - 首次启用时 OpenCode 会请求 `server-write` 权限（用于调用本地 usage RPC），在弹窗或“设置 → 扩展 → 插件”里打开即可

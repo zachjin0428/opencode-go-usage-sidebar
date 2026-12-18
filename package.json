@@ -1,6 +1,6 @@
 ﻿{
   "name": "opencode-go-usage-sidebar",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "OpenCode Go usage (5h / weekly / monthly) as a compact card in the OpenCode Desktop left sidebar.",
   "type": "module",
   "exports": {

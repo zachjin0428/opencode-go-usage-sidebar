@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1
+
+- Add a bilingual (中文 / English) usage and compatibility guide to the sidebar card.
+- State that v1.0.0+ supports OpenCode Desktop 2.6.3+ (the December 18, 2026 update) and that older OpenCode 2.4–2.5 should use v0.1.1.
+- Add a clickable GitHub repository link to the card.
+
 ## 1.0.0
 
 - Stable release of the Psychoscript Desktop plugin for OpenCode Desktop 2.6.3+.
