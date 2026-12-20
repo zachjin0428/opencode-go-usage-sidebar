@@ -13,8 +13,8 @@ A compact **OpenCode Go** usage card in the **OpenCode Desktop** left sidebar fo
 
 ## 版本兼容 / Version compatibility
 
-- **v1.0.0+（含 1.0.0 / 1.0.1）**：适用于 **2026-12-18 更新后的 OpenCode Desktop 2.6.3+**（Psychoscript GUI）。
-- **v1.0.0+ (including 1.0.0 / 1.0.1)**: for **OpenCode Desktop 2.6.3+ after the December 18, 2026 update** (Psychoscript GUI).
+- **v1.0.0+（含 1.0.0 / 1.0.1 / 1.0.2）**：适用于 **2026-12-18 更新后的 OpenCode Desktop 2.6.3+**（Psychoscript GUI）。
+- **v1.0.0+ (including 1.0.0 / 1.0.1 / 1.0.2)**: for **OpenCode Desktop 2.6.3+ after the December 18, 2026 update** (Psychoscript GUI).
 - **先前版本（v0.1.x）**：适用于更早的 **OpenCode Desktop 2.4–2.5**（旧版 GUI 格式）；v0.2.0 是 2.6.3 的首个 Psychoscript 版本，稳定版请使用 v1.0.0+。
 - **Previous versions (v0.1.x)**: for earlier **OpenCode Desktop 2.4–2.5** (legacy GUI format); v0.2.0 was the first Psychoscript release for 2.6.3 — use v1.0.0+ for the stable release.
 
@@ -112,7 +112,7 @@ The server and the GUI share the RPC id `opencode-go-usage-sidebar`. `gui/plugin
 - 命令面板：**Go Usage: Refresh** 和 **Go Usage: Open Console**
 - `/go-usage-refresh` 斜杠命令立即刷新
 - 凭据只在服务端使用，不会传到页面
-- **v1.0.0+（含 1.0.0 / 1.0.1）适用于 2026-12-18 更新后的 OpenCode Desktop 2.6.3+**
+- **v1.0.0+（含 1.0.0 / 1.0.1 / 1.0.2）适用于 2026-12-18 更新后的 OpenCode Desktop 2.6.3+**
 - **先前版本 v0.1.x 适用于更早的 OpenCode Desktop 2.4–2.5**（v0.2.0 是 2.6.3 的首个 Psychoscript 版本）
 - 首次启用时 OpenCode 会请求 `server-write` 权限（用于调用本地 usage RPC），在弹窗或“设置 → 扩展 → 插件”里打开即可
 

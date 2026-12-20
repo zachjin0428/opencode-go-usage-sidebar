@@ -172,23 +172,23 @@ module.exports = plugin.defineWindow((ctx) => {
       children.push(ui.text("刷新失败", { size: 10, color: "status-danger", noWrap: true }));
     }
 
-    return ui.frame(
-      {
-        w: "full",
-        direction: "col",
-        gap: 4,
-        pad: 8,
-        mx: 8,
-        mb: 8,
-        radius: 8,
-        fill: "surface-1",
-        border: state.error && !data ? "status-danger" : "border-weak",
-        borderWidth: 1,
-        help: titleHelp,
-        helpSide: "top",
-      },
-      children,
-    );
+    return ui.frame({ w: "full", direction: "col", px: 8, pb: 8 }, [
+      ui.frame(
+        {
+          w: "full",
+          direction: "col",
+          gap: 4,
+          pad: 8,
+          radius: 8,
+          fill: "surface-1",
+          border: state.error && !data ? "status-danger" : "border-weak",
+          borderWidth: 1,
+          help: titleHelp,
+          helpSide: "top",
+        },
+        children,
+      ),
+    ]);
   }
 
   ctx.AddSlot({

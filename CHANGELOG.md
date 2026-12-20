@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2
+
+- Fix the sidebar card's right border being clipped: use a padded wrapper instead of horizontal margins on the full-width frame.
+- No functional or compatibility changes from 1.0.1.
+
 ## 1.0.1
 
 - Update the OpenDock / README introduction with a bilingual 中文 / English usage guide.

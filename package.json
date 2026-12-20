@@ -1,6 +1,6 @@
-﻿{
+{
   "name": "opencode-go-usage-sidebar",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "OpenCode Go 5h / weekly / monthly usage in the OpenCode Desktop left sidebar. 中文：在 OpenCode Desktop 左侧栏显示 Go 用量。v1.0.0+ for OpenCode Desktop 2.6.3+ (Dec 18, 2026 update); 2.4–2.5 use v0.1.1.",
   "type": "module",
   "exports": {
