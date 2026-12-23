@@ -4,26 +4,36 @@ const ui = require("@opencode/ui");
 const POLL_SECONDS = 60;
 const RETRY_SECONDS = 5;
 
-function resetHelp(value, precision) {
-  if (!value) return "重置时间未知";
+function resetHelp(T, value, precision) {
+  if (!value) return T("reset.unknown");
   const target = new Date(value).getTime();
-  if (Number.isNaN(target)) return "重置时间未知";
+  if (Number.isNaN(target)) return T("reset.unknown");
   const diff = target - Date.now();
-  if (diff <= 0) return "即将重置";
+  if (diff <= 0) return T("reset.soon");
   if (precision === "minute") {
     const total = Math.floor(diff / 60_000);
-    if (total < 1) return "距重置 不足 1 分钟";
+    if (total < 1) return T("reset.in", { duration: T("duration.underMinute") });
     const hours = Math.floor(total / 60);
     const minutes = total % 60;
-    if (hours > 0) return `距重置 ${hours} 小时${minutes > 0 ? ` ${minutes} 分` : ""}`;
-    return `距重置 ${minutes} 分钟`;
+    if (hours > 0) {
+      const duration =
+        minutes > 0
+          ? T("duration.hourMinute", { hours, minutes })
+          : T("duration.hours", { hours });
+      return T("reset.in", { duration });
+    }
+    return T("reset.in", { duration: T("duration.minutes", { minutes }) });
   }
   const totalHours = Math.floor(diff / 3_600_000);
-  if (totalHours < 1) return "距重置 不足 1 小时";
+  if (totalHours < 1) return T("reset.in", { duration: T("duration.underHour") });
   const days = Math.floor(totalHours / 24);
   const hours = totalHours % 24;
-  if (days > 0) return `距重置 ${days} 天${hours > 0 ? ` ${hours} 小时` : ""}`;
-  return `距重置 ${hours} 小时`;
+  if (days > 0) {
+    const duration =
+      hours > 0 ? T("duration.dayHour", { days, hours }) : T("duration.days", { days });
+    return T("reset.in", { duration });
+  }
+  return T("reset.in", { duration: T("duration.hours", { hours }) });
 }
 
 function tone(percent) {
@@ -35,7 +45,19 @@ function tone(percent) {
 module.exports = plugin.defineWindow((ctx) => {
   const Server = ctx.GetService("Server");
   const System = ctx.GetService("System");
+  const I18n = ctx.GetService("I18n");
   const changed = ctx.CreateSignal();
+  const T = (key, args) => I18n.T(key, args);
+
+  function formatUpdatedAt(ms) {
+    const value = Number(ms);
+    if (!Number.isFinite(value)) return "";
+    try {
+      return I18n.Date(value, "time");
+    } catch {
+      return new Date(value).toLocaleTimeString(undefined, { hour12: false });
+    }
+  }
 
   const state = {
     loading: true,
@@ -99,19 +121,25 @@ module.exports = plugin.defineWindow((ctx) => {
     }
   });
 
-  function meterRow(label, full, meter, precision) {
+  function meterRow(label, windowKey, meter, precision) {
     const has = meter && typeof meter.percent === "number";
     const used = has ? Math.max(0, Math.min(100, Math.round(meter.percent))) : 0;
     const color = has ? tone(used) : "surface-4";
     const pctColor = color === "status-success" || color === "surface-4" ? "text-weak" : color;
+    const name = T(windowKey);
 
     let help;
     if (has) {
-      help = `${full}：已用 ${used}%${meter.status === "rate-limited" ? "（已达上限）" : ""} · ${resetHelp(meter.resetsAt, precision)}`;
+      help = T("row.help", {
+        window: name,
+        percent: used,
+        limit: meter.status === "rate-limited" ? T("row.limit") : "",
+        reset: resetHelp(T, meter.resetsAt, precision),
+      });
     } else if (state.error) {
-      help = `${full}：获取失败（${state.error}）`;
+      help = T("row.failed", { window: name, error: state.error });
     } else {
-      help = `${full}：加载中`;
+      help = T("row.loading", { window: name });
     }
 
     return ui.row({ key: label, w: "full", align: "center", gap: 6, help, helpSide: "top" }, [
@@ -132,20 +160,23 @@ module.exports = plugin.defineWindow((ctx) => {
 
   function render() {
     const data = state.data;
-    let titleHelp = "OpenCode Go 用量";
+    let titleHelp = T("title.default");
     if (state.error && !data) {
-      titleHelp = `OpenCode Go 用量获取失败：${state.error}`;
+      titleHelp = T("title.failed", { error: state.error });
     } else if (state.error && data) {
-      titleHelp = `OpenCode Go 用量 · 更新于 ${new Date(data.fetchedAt).toLocaleTimeString(undefined, { hour12: false })} · 刷新失败：${state.error}`;
+      titleHelp = T("title.updatedFailed", {
+        time: formatUpdatedAt(data.fetchedAt),
+        error: state.error,
+      });
     } else if (data && data.fetchedAt) {
-      titleHelp = `OpenCode Go 用量 · 更新于 ${new Date(data.fetchedAt).toLocaleTimeString(undefined, { hour12: false })}`;
+      titleHelp = T("title.updated", { time: formatUpdatedAt(data.fetchedAt) });
     } else if (state.loading) {
-      titleHelp = "正在获取 OpenCode Go 用量…";
+      titleHelp = T("title.loading");
     }
 
     const children = [
       ui.row({ w: "full", align: "center", gap: 2 }, [
-        ui.text("Go 用量", {
+        ui.text(T("card.title"), {
           size: 12,
           weight: "semibold",
           color: "text-strong",
@@ -157,11 +188,11 @@ module.exports = plugin.defineWindow((ctx) => {
         ui.button({
           key: "refresh",
           text: state.busy ? "…" : "↻",
-          label: "刷新 OpenCode Go 用量",
+          label: T("button.refresh.label"),
           variant: "ghost",
           size: "small",
           disabled: state.busy,
-          help: "刷新用量",
+          help: T("button.refresh.help"),
           onPress: () => {
             task.spawn(() => refresh(true));
           },
@@ -169,22 +200,22 @@ module.exports = plugin.defineWindow((ctx) => {
         ui.button({
           key: "open",
           text: "↗",
-          label: "打开 OpenCode Console",
+          label: T("button.open.label"),
           variant: "ghost",
           size: "small",
-          help: "打开 OpenCode Console",
+          help: T("button.open.help"),
           onPress: () => {
             System.OpenExternal("https://opencode.ai/console/go");
           },
         }),
       ]),
-      meterRow("5h", "5 小时窗口", data && data.rolling, "minute"),
-      meterRow("7d", "每周额度", data && data.weekly, "hour"),
-      meterRow("30d", "每月额度", data && data.monthly, "hour"),
+      meterRow("5h", "window.rolling", data && data.rolling, "minute"),
+      meterRow("7d", "window.weekly", data && data.weekly, "hour"),
+      meterRow("30d", "window.monthly", data && data.monthly, "hour"),
     ];
 
     if (state.error && data) {
-      children.push(ui.text("刷新失败", { size: 10, color: "status-danger", noWrap: true }));
+      children.push(ui.text(T("card.refreshFailed"), { size: 10, color: "status-danger", noWrap: true }));
     }
 
     return ui.frame({ w: "full", direction: "col", px: 8, pb: 8 }, [
@@ -210,30 +241,49 @@ module.exports = plugin.defineWindow((ctx) => {
     id: "go-usage-footer",
     at: "sidebar.footer",
     order: 10,
-    render: (view) =>
-      view.Memo("go-usage-card", `${changed.Version()}:${view.dark ? "dark" : "light"}`, () => render()),
-  });
-
-  ctx.AddCommand({
-    id: "refresh",
-    title: "Go Usage: Refresh",
-    description: "Refresh the OpenCode Go usage card",
-    keywords: "opencode go usage quota refresh",
-    group: "Go Usage",
-    slash: { name: "go-usage-refresh" },
-    run: () => {
-      task.spawn(() => refresh(true));
+    render: (view) => {
+      const locale = I18n.Locale().id;
+      return view.Memo(
+        "go-usage-card",
+        `${changed.Version()}:${view.dark ? "dark" : "light"}:${locale}`,
+        () => render(),
+      );
     },
   });
 
-  ctx.AddCommand({
-    id: "open-console",
-    title: "Go Usage: Open Console",
-    description: "Open the OpenCode Console Go page",
-    keywords: "opencode go usage console",
-    group: "Go Usage",
-    run: () => {
-      System.OpenExternal("https://opencode.ai/console/go");
-    },
+  let commandHandles = [];
+
+  function registerCommands() {
+    for (const handle of commandHandles) handle.Withdraw();
+    commandHandles = [
+      ctx.AddCommand({
+        id: "refresh",
+        title: T("command.refresh.title"),
+        description: T("command.refresh.description"),
+        keywords: "opencode go usage quota refresh",
+        group: T("command.group"),
+        slash: { name: "go-usage-refresh" },
+        run: () => {
+          task.spawn(() => refresh(true));
+        },
+      }),
+      ctx.AddCommand({
+        id: "open-console",
+        title: T("command.open.title"),
+        description: T("command.open.description"),
+        keywords: "opencode go usage console",
+        group: T("command.group"),
+        run: () => {
+          System.OpenExternal("https://opencode.ai/console/go");
+        },
+      }),
+    ];
+  }
+
+  registerCommands();
+
+  I18n.Changed.Connect(() => {
+    registerCommands();
+    changed.Fire();
   });
 });
