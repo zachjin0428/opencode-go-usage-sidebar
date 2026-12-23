@@ -8,8 +8,8 @@ A compact **OpenCode Go** usage card in the **OpenCode Desktop** left sidebar fo
 
 ## 用法 / Usage
 
-- **中文**：左侧栏显示 **5h / 7d / 30d** 三个 Go 用量窗口。每 60 秒自动刷新；点 `↻` 立即刷新，悬停某一行查看重置时间，点 `↗` 打开 Go 页面。命令面板可用 **Go Usage: Refresh** / **Go Usage: Open Console**，斜杠命令 `/go-usage-refresh`。
-- **English**: shows the **5h / 7d / 30d** Go usage windows in the left sidebar. Auto-refreshes every 60 seconds; click `↻` to refresh now, hover a row for the reset time, click `↗` to open the Go console. Command palette: **Go Usage: Refresh** / **Go Usage: Open Console**; slash command `/go-usage-refresh`.
+- **中文**：左侧栏显示 **5h / 7d / 30d** 三个 Go 用量窗口。每 60 秒自动刷新；点 `↻` 立即刷新，悬停某一行查看重置倒计时（5h 精确到分，7d / 30d 精确到小时），点 `↗` 打开 Go 页面。命令面板可用 **Go Usage: Refresh** / **Go Usage: Open Console**，斜杠命令 `/go-usage-refresh`。
+- **English**: shows the **5h / 7d / 30d** Go usage windows in the left sidebar. Auto-refreshes every 60 seconds; click `↻` to refresh now, hover a row for a reset countdown (5h to the minute, 7d / 30d to the hour), click `↗` to open the Go console. Command palette: **Go Usage: Refresh** / **Go Usage: Open Console**; slash command `/go-usage-refresh`.
 
 ## 版本兼容 / Version compatibility
 
@@ -26,7 +26,7 @@ https://github.com/zachjin0428/opencode-go-usage-sidebar
 
 - **5h / 7d / 30d** usage percentages with colored mini bars
 - **60-second auto-refresh**, plus a manual `↻` button
-- Hover a row to see its **reset time**
+- Hover a row to see a **reset countdown** (5h in hours/minutes, 7d / 30d in days/hours)
 - Color thresholds: green under 70%, yellow at 70–89%, red at 90%+
 - `↗` opens the OpenCode Console Go page
 - Command palette: **Go Usage: Refresh** and **Go Usage: Open Console**
@@ -106,7 +106,7 @@ The server and the GUI share the RPC id `opencode-go-usage-sidebar`. `gui/plugin
 在 OpenCode Desktop 左侧栏底部的 footer 区域显示 OpenCode Go 的 `5h / 7d / 30d` 用量。
 
 - 每 60 秒自动刷新，点 `↻` 立即刷新
-- 悬停某一行可看重置时间
+- 悬停某一行可看重置倒计时（5h 精确到分，7d / 30d 精确到小时）
 - 低于 70% 绿色，70%–89% 黄色，90% 及以上红色
 - 点 `↗` 打开 OpenCode Console 的 Go 页面
 - 命令面板：**Go Usage: Refresh** 和 **Go Usage: Open Console**

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.3
+
+- Hovering a usage row now shows a reset countdown instead of an absolute date/time: 5h is precise to the minute, 7d and 30d are precise to the hour.
+- No functional or compatibility changes from 1.0.2.
+
 ## 1.0.2
 
 - Fix the sidebar card's right border being clipped: use a padded wrapper instead of horizontal margins on the full-width frame.

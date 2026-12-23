@@ -4,11 +4,26 @@ const ui = require("@opencode/ui");
 const POLL_SECONDS = 60;
 const RETRY_SECONDS = 5;
 
-function formatReset(value) {
-  if (!value) return "未知";
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "未知";
-  return date.toLocaleString(undefined, { hour12: false });
+function resetHelp(value, precision) {
+  if (!value) return "重置时间未知";
+  const target = new Date(value).getTime();
+  if (Number.isNaN(target)) return "重置时间未知";
+  const diff = target - Date.now();
+  if (diff <= 0) return "即将重置";
+  if (precision === "minute") {
+    const total = Math.floor(diff / 60_000);
+    if (total < 1) return "距重置 不足 1 分钟";
+    const hours = Math.floor(total / 60);
+    const minutes = total % 60;
+    if (hours > 0) return `距重置 ${hours} 小时${minutes > 0 ? ` ${minutes} 分` : ""}`;
+    return `距重置 ${minutes} 分钟`;
+  }
+  const totalHours = Math.floor(diff / 3_600_000);
+  if (totalHours < 1) return "距重置 不足 1 小时";
+  const days = Math.floor(totalHours / 24);
+  const hours = totalHours % 24;
+  if (days > 0) return `距重置 ${days} 天${hours > 0 ? ` ${hours} 小时` : ""}`;
+  return `距重置 ${hours} 小时`;
 }
 
 function tone(percent) {
@@ -84,7 +99,7 @@ module.exports = plugin.defineWindow((ctx) => {
     }
   });
 
-  function meterRow(label, full, meter) {
+  function meterRow(label, full, meter, precision) {
     const has = meter && typeof meter.percent === "number";
     const used = has ? Math.max(0, Math.min(100, Math.round(meter.percent))) : 0;
     const color = has ? tone(used) : "surface-4";
@@ -92,7 +107,7 @@ module.exports = plugin.defineWindow((ctx) => {
 
     let help;
     if (has) {
-      help = `${full}：已用 ${used}%${meter.status === "rate-limited" ? "（已达上限）" : ""} · 重置：${formatReset(meter.resetsAt)}`;
+      help = `${full}：已用 ${used}%${meter.status === "rate-limited" ? "（已达上限）" : ""} · ${resetHelp(meter.resetsAt, precision)}`;
     } else if (state.error) {
       help = `${full}：获取失败（${state.error}）`;
     } else {
@@ -163,9 +178,9 @@ module.exports = plugin.defineWindow((ctx) => {
           },
         }),
       ]),
-      meterRow("5h", "5 小时窗口", data && data.rolling),
-      meterRow("7d", "每周额度", data && data.weekly),
-      meterRow("30d", "每月额度", data && data.monthly),
+      meterRow("5h", "5 小时窗口", data && data.rolling, "minute"),
+      meterRow("7d", "每周额度", data && data.weekly, "hour"),
+      meterRow("30d", "每月额度", data && data.monthly, "hour"),
     ];
 
     if (state.error && data) {
